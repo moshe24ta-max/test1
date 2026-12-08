@@ -31,6 +31,10 @@ def main():
         try:
             status, body = try_create()
             if status == 201 and body.get("title") == "Buy groceries":
+                with urllib.request.urlopen("http://backend:5000/api/todos/count", timeout=5) as r:
+                    if r.status != 200:
+                        print("TEST FAILED: /api/todos/count returned", r.status)
+                        return 1
                 print("TEST PASSED:", body)
                 return 0
             print("TEST FAILED: unexpected response", status, body)
