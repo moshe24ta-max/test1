@@ -76,4 +76,5 @@ def delete_todo(todo_id):
 def count_todos():
     """GET /api/todos/count -> 200 {"count": <number of todos>}"""
     todos = db.session.scalars(db.select(Todo)).all()
-    return jsonify({"count": len(todos)}), 200
+    completed = len([t for t in todos if t.complete])
+    return jsonify({"count": len(todos), "completed": completed}), 200
